@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio | Del Rio, John Andrew B. </title>
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* ============ RESET & BASE ============ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: Navy;
+      --primary-dark: blue;
+      --accent: #ffb347;
+      --bg: #f4f6ff;
+      --card: #ffffff;
+      --text: #1f2340;
+      --muted: #6a6f8f;
+      --border: #dfe3fb;
+      --shadow: 0 8px 24px rgba(63, 79, 214, 0.12);
+      --radius: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ============ NAVIGATION ============ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 8%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .logo:hover {
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-weight: 600;
+      padding: 6px 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ============ HOME / PROFILE ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 110px 6% 60px;
+      background: linear-gradient(135deg, #5b6cff 0%, #8e9bff 55%, #c3cbff 100%);
+    }
+
+    .profile-card {
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      background: var(--card);
+      padding: 40px 32px;
+      border-radius: 24px;
+      border: 4px solid var(--accent);
+      box-shadow: 0 16px 40px rgba(31, 35, 64, 0.25);
+    }
+
+    .profile-pic {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid var(--primary);
+      margin-bottom: 18px;
+      background: var(--border);
+    }
+
+    .profile-card h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+    }
+
+    .course {
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: 6px 0 16px;
+    }
+
+    .intro {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .motto {
+      font-style: italic;
+      font-weight: 500;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      background: var(--bg);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    /* ============ SECTIONS ============ */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 4px;
+      margin: 10px auto 0;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* ============ CARDS & GRID ============ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 28px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* Info table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .info-table th {
+      width: 32%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Education timeline */
+    .timeline li {
+      padding: 0 0 16px 18px;
+      border-left: 3px solid var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline strong,
+    .timeline span,
+    .timeline em {
+      display: block;
+    }
+
+    .timeline span {
+      color: var(--muted);
+    }
+
+    .timeline em {
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+    }
+
+    /* Hobby tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tags li {
+      padding: 6px 16px;
+      background: var(--bg);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    /* Skill bars */
+    .skills li {
+      margin-bottom: 14px;
+    }
+
+    .skills span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .bar {
+      height: 12px;
+      margin-top: 4px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 10px;
+    }
+
+    /* ============ CONTACT ============ */
+    .contact-card {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-list {
+      margin: 18px 0 24px;
+      text-align: left;
+    }
+
+    .contact-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      text-align: center;
+      padding: 22px 6%;
+      background: var(--text);
+      color: #cfd3f5;
+      font-size: 0.9rem;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 60px 5%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .navbar {
+        padding: 10px 5%;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .profile-card {
+        padding: 28px 20px;
+      }
+
+      .profile-card h1 {
+        font-size: 1.7rem;
+      }
+
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+      }
+
+      .info-table th,
+      .info-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .info-table th {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="navbar">
+    <a href="#home" class="logo">JDC<span>.</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ A. HOME / PROFILE ============ -->
+    <section id="home" class="hero">
+      <div class="profile-card">
+
+        <img
+    class="profile-pic"
+    src="./profile.jpg"
+    alt="My Profile Picture"
+>
+      
+        <h1>Del Rio, John Andrew</h1>
+        <p class="course">BS Computer Science &bull; 1st Year</p>
+
+        <p class="intro">
+          Hello! I'm a first-year CS student who doesnt have a pc but trying my best to code on my Phone. I enjoy being a BSCS student and I'm
+          excited to grow my skills in web development.
+        </p>
+
+        <blockquote class="motto">
+          &ldquo;It's not important to win, what's important is you contribute .&rdquo;
+        </blockquote>
+
+        <a href="#about" class="btn">Learn More About Me</a>
+      </div>
+    </section>
+
+    <!-- ============ B. ABOUT ME ============ -->
+    <section id="about" class="section">
+      <h2 class="section-title">About Me</h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <h3>Personal Information</h3>
+          <table class="info-table">
+            <tr><th>Full Name</th><td>John Andrew B. Del Rio</td></tr>
+            <tr><th>Age</th><td>19 years old</td></tr>
+            <tr><th>Birthday</th><td>October 2007</td></tr>
+            <tr><th>Address</th><td>Marinig, Cabuyao, Laguna</td></tr>
+            <tr><th>Email</th><td><a href="mailto:jandrew.delrio.4@gmail.com">jandrew.delrio.4@gmail.com</a></td></tr>
+          </table>
+        </article>
+
+        <article class="card">
+          <h3>Educational Background</h3>
+          <ul class="timeline">
+            <li>
+              <strong>College</strong>
+              <span>BS Computer Science &ndash; Pamantasan ng Cabuyao</span>
+              <em>2026 &ndash; 2030</em>
+            </li>
+            <li>
+              <strong>Senior High School</strong>
+              <span>Citi Global College (STEM)</span>
+              <em>2024 &ndash; 2026</em>
+            </li>
+            <li>
+              <strong>Junior High School</strong>
+              <span>Marinig National High School</span>
+              <em>2020 &ndash; 2024</em>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Hobbies &amp; Interests</h3>
+          <ul class="tags">
+            <li>Playing Video Games</li>
+            <li>Listening to Music</li>
+            <li>Basketball</li>
+            <li>Watching Movies</li>
+            <li>Coding</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Skills &amp; Talents</h3>
+          <ul class="skills">
+            <li>
+              <span>HTML</span>
+              <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+            </li>
+            <li>
+              <span>CSS</span>
+              <div class="bar"><div class="fill" style="width: 70%;"></div></div>
+            </li>
+            <li>
+              <span>Problem Solving</span>
+              <div class="bar"><div class="fill" style="width: 75%;"></div></div>
+            </li>
+            <li>
+              <span>Teamwork</span>
+              <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="card contact-card">
+        <p>Want to say hi or work together? Reach out!</p>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:jandrew.delrio.4@gmail.com">jandrew.delrio.4@gmail.com</a></li>
+          <li><strong>Phone:</strong> 0909 091 2345</li>
+          <li><strong>Address:</strong> Marinig, Cabuyao, Laguna, Philippines</li>
+        </ul>
+        <a href="mailto:jandrew.delrio.4@gmail.com" class="btn">Send Me an Email</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 John Andrew Del Rio. Built with HTML &amp; Internal CSS.</p>
+  </footer>
+
+</body>
+</html>
